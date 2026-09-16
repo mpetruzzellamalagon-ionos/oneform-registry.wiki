@@ -77,11 +77,11 @@ The following processes demonstrate how to create a Arsys Provision in your Open
 
 **Step 8.** You can observe the logs and the status of the Cluster deployment in the **Cluster Logs** view:
 
-[<img width="80%" alt="scaleway_cluster_logs" src="images/oneprovision/scaleway/light/scaleway_cluster_logs.png" />](images/oneprovision/scaleway/light/scaleway_cluster_logs.png)
+[<img width="80%" alt="scaleway_cluster_logs" src="images/oneprovision/arsys/create-arsys-cluster-06.png" />](images/oneprovision/arsys/create-arsys-cluster-06.png)
 
 **Step 9.** After reaching the RUNNING state, a full cloud Cluster is available, ready to operate:
 
-[<img width="80%" alt="scaleway_cluster" src="images/oneprovision/scaleway/light/scaleway_cluster.png" />](images/oneprovision/scaleway/light/scaleway_cluster.png)
+[<img width="80%" alt="scaleway_cluster" src="images/oneprovision/arsys/create-arsys-cluster-07.png" />](images/oneprovision/arsys/create-arsys-cluster-07.png)
 
 Now that you have created an Arsys Cluster, learn how to [Manage your Provisioned Clusters](https://docs.opennebula.io/devel/product/cluster_provisioning/cluster_operations/provision_operations/).
 
@@ -117,7 +117,7 @@ oneprovision list
 ```
 ```default
   ID USER     GROUP     NAME                  STATE            REGTIME
-  1  oneadmin oneadmin  Arsys SSH Cluster  RUNNING          06/05 10:52:29
+  1  oneadmin oneadmin  Arsys SSH Cluster  RUNNING          09/16 11:28:29
 ```
 
 To inspect the details of a specific Provision, use the `oneprovision show` command. The output displays information about the generated OpenNebula objects such as Hosts, datastores, and networks:
