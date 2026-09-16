@@ -68,24 +68,24 @@ There are some parameters that require user input.
 
     Please type the selection number: 0
 
-ID: 1
+ID: 3
 ```
 
 Once you have created the Provider, review its details using the `oneprovider show <ID>` command:
 
 ```bash
-oneprovider show 1
+oneprovider show 3
 ```
 ```default
 PROVIDER 1 INFORMATION
 ID                  : 1
 NAME                : Arsys
-DESCRIPTION         : Provider for managing Arsys infrastructure
+DESCRIPTION         : Arsys Infrastructure Management
 USER                : oneadmin
 GROUP               : oneadmin
 DRIVER              : arsys
-VERSION             : 1.0.0
-REGISTRATION TIME   : 09/14 09:00:30
+VERSION             : 1.1.6
+REGISTRATION TIME   : 09/15 14:40:39
 
 PERMISSIONS
 OWNER               : um-
@@ -97,7 +97,7 @@ token          : ***************
 datacenter     : Spain
 
 ASSOCIATED PROVISIONS
-IDS:                : --
+IDS:                : 4
 ```
 
 Now that you have created your Arsys Provider, refer to the next guide to [Provision an Arsys Edge Cluster](https://github.com/OpenNebula/oneform-registry/wiki/Arsys-Cluster).

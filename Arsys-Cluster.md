@@ -182,7 +182,7 @@ curl -X POST "https://oneform.example.server/api/v1/provisions" \
   -d '{
     "driver": "arsys",
     "deployment_type": "ssh_cluster",
-    "provider_id": 1,
+    "provider_id": 3,
     "user_inputs_values": {
       "oneform_hosts": 1,
       "type": "Intel Xeon E3-1230 v6 SSD (4 cores - 16GB RAM - 960GB SSD)",
