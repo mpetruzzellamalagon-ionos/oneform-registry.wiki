@@ -16,7 +16,7 @@ The network model is implemented in the following way:
 * **Private Networking**: uses BGP-EVPN and VXLAN.
 
 <p align="center" width="100%">
-<a href="images/oneprovision/scaleway/scaleway_deployment.svg"><img width="60%" alt="scaleway_deployment" src="images/oneprovision/scaleway/scaleway_deployment.svg" /></a>
+<a href="images/oneprovision/arsys/create-arsys-cluster-08.png"><img width="60%" alt="Arsys Deployment" src="images/oneprovision/arsys/create-arsys-cluster-08.png" /></a>
 </p>
 
 ## OpenNebula Resources
@@ -90,25 +90,31 @@ Now that you have created an Arsys Cluster, learn how to [Manage your Provisione
 Create an Arsys Provision using the `oneprovision create <name> --provider-id <ID>` command, specifying `arsys` as the Provider type and the ID of the associated Provider for this Provision (use `oneprovider list` to find the appropriate ID). This initiates an automated process in which OneForm prompts for all required input parameters and starts the deployment:
 
 ```bash
-oneprovision create arsys --provider-id 1
+oneprovision create arsys --provider-id 3
 ```
 ```default
 There are some parameters that require user input.
-  * (oneform_hosts) Number of instances to create [type: number, default: 1]
-    > 1
-  * (instance_type) Instance type [type: list: em_a115x_ssd]
-    > 0
-  * (instance_os_name) OS [type: list: ubuntu_2204, ubuntu_2404]
-    0: ubuntu_2204
-    1: ubuntu_2404
+  * (oneform_hosts) Number of instances to create [type: number]
+    Press enter for default (1). Enter a number: 1
+  * (type) Baremetal model alias [type: string]
+    0: AMD Ryzen 5 Pro 3600 (6 cores - 32GB RAM - 2000GB HDD)
+    1: Intel Xeon E3-1230 v6 SSD (4 cores - 16GB RAM - 960GB SSD)
+    2: AMD Epyc 7302P (16 cores - 128GB RAM - 8000GB HDD)
+    3: Intel Xeon Silver 4123 HDD (8 cores - 96GB RAM - 8000GB HDD)
+    4: Intel Xeon Silver 4123 NVMe (8 cores - 96GB RAM - 2000GB NVMe)
+    5: Intel Xeon Gold 6126 HDD (12 cores - 192GB RAM - 8000GB HDD)
+    6: Intel Xeon Gold 6126 NVMe (12 cores - 192GB RAM - 2000GB NVMe)
+    7: AMD Epyc 7543P (32 cores - 256GB RAM - 16000GB HDD)
 
-    Press enter for default (ubuntu_2204). Please type the selection number: 0
-  * (instance_disk_size) Disk size in GB [type: number, min: 32, max: 1024]
-    > 128
-  * (instance_public_ips) Number of public IPs [type: number, min: 0, max: 5]
-    > 1
+    Press enter for default (AMD Ryzen 5 Pro 3600 (6 cores - 32GB RAM - 2000GB HDD)). Please type the selection number: 1
+  * (operating_system) OS appliance alias [type: string]
+    0: Ubuntu 24.04
 
-ID: 1
+    Press enter for default (Ubuntu 24.04). Please type the selection number: 0
+  * (cidr_block) CIDR block for the private network [type: string]
+    Press enter for default (192.168.100.0/24).
+
+ID: 4
 ```
 After you have created the Provision, list all the existing Provisions using the `oneprovision list` command:
 
@@ -117,56 +123,51 @@ oneprovision list
 ```
 ```default
   ID USER     GROUP     NAME                  STATE            REGTIME
-  1  oneadmin oneadmin  Arsys SSH Cluster  RUNNING          09/16 11:28:29
+  4  oneadmin oneadmin  Arsys Cluster         RUNNING          09/16 09:53:46
 ```
 
 To inspect the details of a specific Provision, use the `oneprovision show` command. The output displays information about the generated OpenNebula objects such as Hosts, datastores, and networks:
 
 ```bash
-oneprovision show 1
+oneprovision show 4
 ```
 ```default
-PROVISION 1 INFORMATION
-ID                  : 1
-NAME                : Arsys SSH Cluster
-DESCRIPTION         : It deploys a SSH cluster on Arsys
+
+PROVISION 4 INFORMATION
+ID                  : 4
+NAME                : Arsys Cluster
+DESCRIPTION         : Arsys Baremetal Cloud Provider
 USER                : oneadmin
 GROUP               : oneadmin
 STATE               : RUNNING
-PROVIDER ID         : 1
-REGISTRATION TIME   : 09/16 11:28:29
-
-PERMISSIONS
-OWNER               : um-
-GROUP               : ---
-OTHER               : ---
+PROVIDER ID         : 3
+REGISTRATION TIME   : 09/16 09:53:46
 
 PROVISION VALUES
-cidr_block          : 10.0.0.0/16
-oneform_hosts       : 0
-instance_disk_size  : 128
-instance_os_name    : ubuntu_2204
-instance_public_ips : 0
-instance_type       : c5.metal
+cidr_block          : 192.168.100.0/24
+oneform_hosts       : 1
+oneform_tags        : {}
+operating_system    : Ubuntu 24.04
+type                : Intel Xeon E3-1230 v6 SSD (4 cores - 16GB RAM - 960GB SSD)
 
 OPENNEBULA RESOURCES
 CLUSTER
-ID                  : 2
-NAME                : Arsys SSH Cluster
+ID                  : 102
+NAME                : Arsys Cluster (provision_4)
 
 HOSTS
 ID   NAME            RESOURCE_ID
-3    3.74.216.118    i-006a01c592f849031
+2    172.20.0.20     i-172-20-0-20
 
 NETWORKS
 ID   TYPE            NAME
-6    vxlan           private_arsys_network
-7    elastic         public_arsys_network
+2    vxlan           private_arsys_network
+3    elastic         public_arsys_network
 
 DATASTORES
 ID   TYPE            NAME
-101  system_ds       arsys_system_ds
-102  image_ds        arsys_image_ds
+100  system_ds       arsys_system_ds
+101  image_ds        arsys_image_ds
 ```
 Now that you have created an Arsys Cluster, learn how to [Manage your Provisioned Clusters](https://docs.opennebula.io/devel/product/cluster_provisioning/cluster_operations/provision_operations/).
 
@@ -184,10 +185,9 @@ curl -X POST "https://oneform.example.server/api/v1/provisions" \
     "provider_id": 1,
     "user_inputs_values": {
       "oneform_hosts": 1,
-      "instance_disk_size": 128,
-      "instance_os_name": "ubuntu_2204",
-      "instance_public_ips": 0,
-      "instance_type": "em_a115x_ssd"
+      "type": "Intel Xeon E3-1230 v6 SSD (4 cores - 16GB RAM - 960GB SSD)",
+      "operating_system": "Ubuntu 24.04",
+      "cidr_block": "192.168.100.0/24"
     },
     "name": "Arsys Cluster",
     "description": "Cluster provisioning in Arsys"
