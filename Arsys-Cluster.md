@@ -12,7 +12,7 @@ An Edge Cluster in Arsys creates the following resources:
 
 The network model is implemented in the following way:
 
-* **Public Networking**: Relies on Elastic IPs from Scaleway and the IPAM driver from OpenNebula. When the Virtual Network is created in OpenNebula, the Elastic IPs are requested from Scaleway. Then, inside the Host, IP forwarding rules are applied so the VM can communicate over the public IP assigned by Scaleway.
+* **Public Networking**: Relies on Elastic IPs from Arsys and the IPAM driver from OpenNebula. When the Virtual Network is created in OpenNebula, the Elastic IPs are requested from Arsys. Then, inside the Host, IP forwarding rules are applied so the VM can communicate over the public IP assigned by Arsys.
 * **Private Networking**: uses BGP-EVPN and VXLAN.
 
 <p align="center" width="100%">
@@ -77,11 +77,11 @@ The following processes demonstrate how to create a Arsys Provision in your Open
 
 **Step 8.** You can observe the logs and the status of the Cluster deployment in the **Cluster Logs** view:
 
-[<img width="80%" alt="scaleway_cluster_logs" src="images/oneprovision/arsys/create-arsys-cluster-06.png" />](images/oneprovision/arsys/create-arsys-cluster-06.png)
+[<img width="80%" alt="arsys_cluster_logs" src="images/oneprovision/arsys/create-arsys-cluster-06.png" />](images/oneprovision/arsys/create-arsys-cluster-06.png)
 
 **Step 9.** After reaching the RUNNING state, a full cloud Cluster is available, ready to operate:
 
-[<img width="80%" alt="scaleway_cluster" src="images/oneprovision/arsys/create-arsys-cluster-07.png" />](images/oneprovision/arsys/create-arsys-cluster-07.png)
+[<img width="80%" alt="arsys_cluster" src="images/oneprovision/arsys/create-arsys-cluster-07.png" />](images/oneprovision/arsys/create-arsys-cluster-07.png)
 
 Now that you have created an Arsys Cluster, learn how to [Manage your Provisioned Clusters](https://docs.opennebula.io/devel/product/cluster_provisioning/cluster_operations/provision_operations/).
 
@@ -197,4 +197,4 @@ curl -X POST "https://oneform.example.server/api/v1/provisions" \
 
 For further details about the API, see the [OneForm API Reference](https://docs.opennebula.io/devel/product/integration_references/system_interfaces/oneform_api/).
 
-Now that you have created a Scaleway Cluster, learn how to [Manage your Provisioned Clusters](https://docs.opennebula.io/devel/product/cluster_provisioning/cluster_operations/provision_operations/).
+Now that you have created an Arsys Cluster, learn how to [Manage your Provisioned Clusters](https://docs.opennebula.io/devel/product/cluster_provisioning/cluster_operations/provision_operations/).
