@@ -77,8 +77,8 @@ Once you have created the Provider, review its details using the `oneprovider sh
 oneprovider show 3
 ```
 ```default
-PROVIDER 1 INFORMATION
-ID                  : 1
+PROVIDER 3 INFORMATION
+ID                  : 3
 NAME                : Arsys
 DESCRIPTION         : Arsys Infrastructure Management
 USER                : oneadmin
